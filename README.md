@@ -6,3 +6,4 @@ Laboratorios de cloud: identidades y permisos (IAM), redes en la nube, almacenam
 
 | Carpeta | De qué va |
 |---|---|
+| [iam-minimo-privilegio-s3](iam-minimo-privilegio-s3/README.md) | Revisar la política IAM de un NAS que sube copias a S3, demostrar el riesgo, dejarla en mínimo privilegio y proteger las copias con versionado. Con emulador (moto), sin cuenta de AWS |
