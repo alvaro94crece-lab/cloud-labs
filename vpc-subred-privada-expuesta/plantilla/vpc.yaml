@@ -1,0 +1,161 @@
+# Red de la clinica ya corregida, como codigo (CloudFormation).
+#
+#   aws cloudformation deploy --stack-name red-clinica --template-file plantilla/vpc.yaml
+#
+# El NAT gateway cuesta dinero por hora en una cuenta real, asi que por
+# defecto NO se crea. Para crearlo: --parameter-overrides ConNat=si
+#
+# Autor: Alvaro Blanco Garay
+AWSTemplateFormatVersion: "2010-09-09"
+Description: VPC con subredes publicas y privadas en dos zonas
+
+Parameters:
+  ConNat:
+    Type: String
+    AllowedValues: ["si", "no"]
+    Default: "no"
+    Description: Crear el NAT gateway (cuesta dinero por hora y por GB)
+  IpOficina:
+    Type: String
+    Default: 203.0.113.10/32
+    Description: IP desde la que se permite SSH al servidor web
+
+Conditions:
+  CrearNat: !Equals [!Ref ConNat, "si"]
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.30.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags: [{Key: Name, Value: clinica-codigo}]
+
+  Igw:
+    Type: AWS::EC2::InternetGateway
+  IgwEnVpc:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref Vpc
+      InternetGatewayId: !Ref Igw
+
+  # --- Subredes. !GetAZs da las zonas de la region: nada escrito a mano ---
+  PublicaA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.30.0.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      MapPublicIpOnLaunch: true
+      Tags: [{Key: Name, Value: codigo-publica-a}]
+  PublicaB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.30.1.0/24
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      MapPublicIpOnLaunch: true
+      Tags: [{Key: Name, Value: codigo-publica-b}]
+  AppA:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.30.10.0/24
+      AvailabilityZone: !Select [0, !GetAZs ""]
+      Tags: [{Key: Name, Value: codigo-app-a}]
+  BdB:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref Vpc
+      CidrBlock: 10.30.11.0/24
+      AvailabilityZone: !Select [1, !GetAZs ""]
+      Tags: [{Key: Name, Value: codigo-bd-b}]
+
+  # --- Rutas. La tabla principal no se toca: se queda solo con "local" ---
+  RtPublica:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags: [{Key: Name, Value: codigo-rt-publica}]
+  RutaInternet:
+    Type: AWS::EC2::Route
+    DependsOn: IgwEnVpc
+    Properties:
+      RouteTableId: !Ref RtPublica
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref Igw
+  RtApp:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags: [{Key: Name, Value: codigo-rt-app}]
+  RtBd:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref Vpc
+      Tags: [{Key: Name, Value: codigo-rt-bd}]
+
+  AsocPublicaA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref PublicaA, RouteTableId: !Ref RtPublica}
+  AsocPublicaB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref PublicaB, RouteTableId: !Ref RtPublica}
+  AsocAppA:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref AppA, RouteTableId: !Ref RtApp}
+  AsocBdB:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties: {SubnetId: !Ref BdB, RouteTableId: !Ref RtBd}
+
+  # --- NAT, solo si se pide ---
+  IpNat:
+    Type: AWS::EC2::EIP
+    Condition: CrearNat
+    DependsOn: IgwEnVpc
+    Properties:
+      Domain: vpc
+  Nat:
+    Type: AWS::EC2::NatGateway
+    Condition: CrearNat
+    Properties:
+      AllocationId: !GetAtt IpNat.AllocationId
+      SubnetId: !Ref PublicaA
+  RutaNat:
+    Type: AWS::EC2::Route
+    Condition: CrearNat
+    Properties:
+      RouteTableId: !Ref RtApp
+      DestinationCidrBlock: 0.0.0.0/0
+      NatGatewayId: !Ref Nat
+
+  # --- Security groups encadenados: web -> app -> bd ---
+  SgWeb:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Servidor web
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}
+        - {IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref IpOficina}
+  SgApp:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Aplicacion de citas
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 8080, ToPort: 8080, SourceSecurityGroupId: !Ref SgWeb}
+  SgBd:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 5432, ToPort: 5432, SourceSecurityGroupId: !Ref SgApp}
+
+Outputs:
+  VpcId:
+    Value: !Ref Vpc
+  SubredesPrivadas:
+    Value: !Join [",", [!Ref AppA, !Ref BdB]]
