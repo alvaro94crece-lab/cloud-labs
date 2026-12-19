@@ -1,0 +1,116 @@
+# buckets.yaml - el bucket privado y el de registros, ya corregidos
+#
+# No incluye el bucket de la web: ese ya existe y tiene contenido.
+#
+# Autor: Alvaro Blanco Garay
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Bucket privado de documentos con versionado y registros de acceso
+
+Parameters:
+  Prefijo:
+    Type: String
+    Default: inmobiliaria-ejemplo
+    Description: Los nombres de bucket son unicos en todo AWS; cambialo por el tuyo
+
+Resources:
+  Registros:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "${Prefijo}-registros"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      LifecycleConfiguration:
+        Rules:
+          # Un año da margen: estas cosas se suelen descubrir tarde
+          - Id: registros-un-anio
+            Status: Enabled
+            ExpirationInDays: 365
+
+  PoliticaRegistros:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Registros
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          # El servicio de registros de S3 escribe aqui, y solo en nombre
+          # de buckets de esta cuenta
+          - Sid: EntregaDeRegistros
+            Effect: Allow
+            Principal:
+              Service: logging.s3.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub "${Registros.Arn}/*"
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  Privado:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    DependsOn: PoliticaRegistros
+    Properties:
+      BucketName: !Sub "${Prefijo}-privado"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      VersioningConfiguration:
+        Status: Enabled
+      LoggingConfiguration:
+        DestinationBucketName: !Ref Registros
+        LogFilePrefix: privado/
+      LifecycleConfiguration:
+        Rules:
+          - Id: copias-30-dias
+            Status: Enabled
+            Prefix: copias/
+            ExpirationInDays: 30
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 7
+          - Id: versiones-antiguas-de-documentos
+            Status: Enabled
+            Prefix: documentos/
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 90
+          - Id: subidas-a-medias
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  PoliticaPrivado:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Privado
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: SoloHTTPS
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt Privado.Arn
+              - !Sub "${Privado.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+Outputs:
+  BucketPrivado:
+    Value: !Ref Privado
+  BucketRegistros:
+    Value: !Ref Registros

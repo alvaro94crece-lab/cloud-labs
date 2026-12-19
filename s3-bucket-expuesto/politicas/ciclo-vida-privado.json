@@ -1,0 +1,23 @@
+{
+  "Rules": [
+    {
+      "ID": "copias-30-dias",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "copias/" },
+      "Expiration": { "Days": 30 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 7 }
+    },
+    {
+      "ID": "versiones-antiguas-de-documentos",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "documentos/" },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 90 }
+    },
+    {
+      "ID": "subidas-a-medias",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "" },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    }
+  ]
+}
