@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SubirWeb",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::asesoria-ejemplo-web/*"
+    },
+    {
+      "Sid": "ListarSoloLaWeb",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::asesoria-ejemplo-web"
+    },
+    {
+      "Sid": "InvalidarCache",
+      "Effect": "Allow",
+      "Action": "cloudfront:CreateInvalidation",
+      "Resource": "arn:aws:cloudfront::111122223333:distribution/E2EXAMPLE1WEB0"
+    },
+    {
+      "Sid": "SoloDesdeLaOficina",
+      "Effect": "Deny",
+      "Action": "*",
+      "Resource": "*",
+      "Condition": {
+        "NotIpAddress": {"aws:SourceIp": "192.0.2.10/32"},
+        "Bool": {"aws:ViaAWSService": "false"}
+      }
+    }
+  ]
+}

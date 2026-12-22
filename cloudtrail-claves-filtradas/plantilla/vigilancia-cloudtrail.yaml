@@ -1,0 +1,191 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Trail multirregion bien montado y avisos por correo cuando alguien lo toca
+  o crea identidades nuevas. Lab cloudtrail-claves-filtradas.
+  Autor: Alvaro Blanco Garay
+
+Parameters:
+  Prefijo:
+    Type: String
+    Default: asesoria-ejemplo
+    Description: Prefijo de los nombres de bucket (tienen que ser unicos en todo AWS)
+  CorreoAvisos:
+    Type: String
+    Default: seguridad@example.com
+    Description: Direccion que recibe los avisos (hay que confirmar la suscripcion)
+  BucketSensible:
+    Type: String
+    Default: asesoria-ejemplo-copias
+    Description: Bucket cuyas lecturas y escrituras de objetos se quieren registrar
+
+Conditions:
+  # Los eventos de IAM son globales y EventBridge los entrega en us-east-1.
+  # La regla de identidades solo tiene sentido si el stack va en esa region.
+  EnUsEast1: !Equals [!Ref "AWS::Region", us-east-1]
+
+Resources:
+  BucketRegistros:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "${Prefijo}-cloudtrail-${AWS::Region}"
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          # Un año en S3 y fuera. Las versiones antiguas, a los 30 dias.
+          - Id: retencion-registros
+            Status: Enabled
+            ExpirationInDays: 365
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+
+  PoliticaBucketRegistros:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref BucketRegistros
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          # CloudTrail comprueba la ACL del bucket antes de escribir
+          - Sid: CloudTrailLeeAcl
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: s3:GetBucketAcl
+            Resource: !GetAtt BucketRegistros.Arn
+            Condition:
+              StringEquals:
+                aws:SourceArn: !Sub "arn:${AWS::Partition}:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/trail-principal"
+          # Solo este trail, de esta cuenta, puede dejar ficheros, y en su ruta
+          - Sid: CloudTrailEscribe
+            Effect: Allow
+            Principal:
+              Service: cloudtrail.amazonaws.com
+            Action: s3:PutObject
+            Resource: !Sub "${BucketRegistros.Arn}/AWSLogs/${AWS::AccountId}/*"
+            Condition:
+              StringEquals:
+                s3:x-amz-acl: bucket-owner-full-control
+                aws:SourceArn: !Sub "arn:${AWS::Partition}:cloudtrail:${AWS::Region}:${AWS::AccountId}:trail/trail-principal"
+          - Sid: SoloHttps
+            Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource:
+              - !GetAtt BucketRegistros.Arn
+              - !Sub "${BucketRegistros.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  Trail:
+    Type: AWS::CloudTrail::Trail
+    DependsOn: PoliticaBucketRegistros
+    Properties:
+      TrailName: trail-principal
+      S3BucketName: !Ref BucketRegistros
+      IsLogging: true
+      IsMultiRegionTrail: true
+      IncludeGlobalServiceEvents: true
+      # Genera ficheros de resumen firmados cada hora. Con ellos,
+      # "aws cloudtrail validate-logs" detecta ficheros borrados o cambiados.
+      EnableLogFileValidation: true
+      EventSelectors:
+        - ReadWriteType: All
+          IncludeManagementEvents: true
+          # Eventos de datos solo del bucket sensible: GetObject, PutObject...
+          # Se cobran aparte, por eso no se activan para todo.
+          DataResources:
+            - Type: AWS::S3::Object
+              Values:
+                - !Sub "arn:${AWS::Partition}:s3:::${BucketSensible}/"
+
+  TemaAvisos:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: avisos-seguridad
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref CorreoAvisos
+
+  PoliticaTemaAvisos:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref TemaAvisos
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: EventBridgePublica
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref TemaAvisos
+
+  ReglaTocanElTrail:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: aviso-cambios-cloudtrail
+      Description: Alguien para, borra o reconfigura un trail
+      State: ENABLED
+      EventPattern:
+        source:
+          - aws.cloudtrail
+        detail-type:
+          - AWS API Call via CloudTrail
+        detail:
+          eventSource:
+            - cloudtrail.amazonaws.com
+          eventName:
+            - StopLogging
+            - DeleteTrail
+            - UpdateTrail
+            - PutEventSelectors
+      Targets:
+        - Id: correo
+          Arn: !Ref TemaAvisos
+
+  ReglaIdentidadesNuevas:
+    Type: AWS::Events::Rule
+    Condition: EnUsEast1
+    Properties:
+      Name: aviso-identidades-iam
+      Description: Usuarios o claves de acceso nuevos, o permisos de administrador
+      State: ENABLED
+      EventPattern:
+        source:
+          - aws.iam
+        detail-type:
+          - AWS API Call via CloudTrail
+        detail:
+          eventSource:
+            - iam.amazonaws.com
+          eventName:
+            - CreateUser
+            - CreateAccessKey
+            - CreateLoginProfile
+            - AttachUserPolicy
+            - PutUserPolicy
+      Targets:
+        - Id: correo
+          Arn: !Ref TemaAvisos
+
+Outputs:
+  BucketRegistros:
+    Value: !Ref BucketRegistros
+  Trail:
+    Value: !GetAtt Trail.Arn
+  Tema:
+    Value: !Ref TemaAvisos

@@ -1,0 +1,294 @@
+{
+    "Events": [
+        {
+            "EventId": "715d5f90-1393-48a8-af2f-78f7f46b7579",
+            "EventName": "DescribeInstances",
+            "ReadOnly": "true",
+            "AccessKeyId": "ASIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-18T08:42:35+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "ana.ruiz",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEANARUIZ001\",\"arn\":\"arn:aws:iam::111122223333:user/ana.ruiz\",\"accountId\":\"111122223333\",\"accessKeyId\":\"ASIAIOSFODNN7EXAMPLE\",\"userName\":\"ana.ruiz\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-12-18T08:31:04Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-12-18T08:42:35Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"DescribeInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"192.0.2.10\",\"userAgent\":\"AWS Internal\",\"requestParameters\":{\"instancesSet\":{},\"filterSet\":{}},\"responseElements\":null,\"requestID\":\"f6cf652d-3301-40d6-87e6-41cb91b7546a\",\"eventID\":\"715d5f90-1393-48a8-af2f-78f7f46b7579\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "008372d4-6f4c-487c-9f37-204e9d91d6c0",
+            "EventName": "GetCostAndUsage",
+            "ReadOnly": "true",
+            "AccessKeyId": "ASIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-18T08:37:38+00:00",
+            "EventSource": "ce.amazonaws.com",
+            "Username": "ana.ruiz",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEANARUIZ001\",\"arn\":\"arn:aws:iam::111122223333:user/ana.ruiz\",\"accountId\":\"111122223333\",\"accessKeyId\":\"ASIAIOSFODNN7EXAMPLE\",\"userName\":\"ana.ruiz\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-12-18T08:31:04Z\",\"mfaAuthenticated\":\"true\"}}},\"eventTime\":\"2026-12-18T08:37:38Z\",\"eventSource\":\"ce.amazonaws.com\",\"eventName\":\"GetCostAndUsage\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"192.0.2.10\",\"userAgent\":\"AWS Internal\",\"requestParameters\":{\"granularity\":\"DAILY\",\"metrics\":[\"UnblendedCost\"]},\"responseElements\":null,\"requestID\":\"4b73defd-0c4e-4e3b-a7d2-ad92658bb3e1\",\"eventID\":\"008372d4-6f4c-487c-9f37-204e9d91d6c0\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ce.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "b8257673-d229-46b3-80aa-7fa521362784",
+            "EventName": "ConsoleLogin",
+            "ReadOnly": "false",
+            "EventTime": "2026-12-18T08:31:04+00:00",
+            "EventSource": "signin.amazonaws.com",
+            "Username": "ana.ruiz",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEANARUIZ001\",\"arn\":\"arn:aws:iam::111122223333:user/ana.ruiz\",\"accountId\":\"111122223333\",\"userName\":\"ana.ruiz\"},\"eventTime\":\"2026-12-18T08:31:04Z\",\"eventSource\":\"signin.amazonaws.com\",\"eventName\":\"ConsoleLogin\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"192.0.2.10\",\"userAgent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"requestParameters\":null,\"responseElements\":{\"ConsoleLogin\":\"Success\"},\"requestID\":\"c3a9873e-1104-475e-aa04-02effef4d1ae\",\"eventID\":\"b8257673-d229-46b3-80aa-7fa521362784\",\"readOnly\":false,\"eventType\":\"AwsConsoleSignIn\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"additionalEventData\":{\"LoginTo\":\"https://console.aws.amazon.com/console/home\",\"MobileVersion\":\"No\",\"MFAUsed\":\"Yes\"}}"
+        },
+        {
+            "EventId": "f1e369a9-069e-4b2f-908d-f091c1c08e50",
+            "EventName": "GetCallerIdentity",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAEXAMPLE2DEPLOYWB",
+            "EventTime": "2026-12-18T07:55:31+00:00",
+            "EventSource": "sts.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAEXAMPLE2DEPLOYWB\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-18T07:55:31Z\",\"eventSource\":\"sts.amazonaws.com\",\"eventName\":\"GetCallerIdentity\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.81\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/sts.get-caller-identity\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"29e68097-7a8a-4283-9383-4271eec6f6c0\",\"eventID\":\"f1e369a9-069e-4b2f-908d-f091c1c08e50\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"sts.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "006dbe89-d968-492b-a058-524acb68ef43",
+            "EventName": "AssumeRole",
+            "ReadOnly": "true",
+            "EventTime": "2026-12-18T05:19:51+00:00",
+            "EventSource": "sts.amazonaws.com",
+            "Username": "",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"AWSService\",\"invokedBy\":\"trustedadvisor.amazonaws.com\"},\"eventTime\":\"2026-12-18T05:19:51Z\",\"eventSource\":\"sts.amazonaws.com\",\"eventName\":\"AssumeRole\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"trustedadvisor.amazonaws.com\",\"userAgent\":\"trustedadvisor.amazonaws.com\",\"requestParameters\":{\"roleArn\":\"arn:aws:iam::111122223333:role/aws-service-role/trustedadvisor.amazonaws.com/AWSServiceRoleForTrustedAdvisor\",\"roleSessionName\":\"TrustedAdvisor_111122223333\"},\"responseElements\":{\"credentials\":{\"accessKeyId\":\"ASIAEXAMPLETRUSTEDAD\",\"sessionToken\":\"<redactado>\",\"expiration\":\"1h\"}},\"requestID\":\"f2bf8116-cc05-4c45-8b89-0a69bc7e0d3a\",\"eventID\":\"006dbe89-d968-492b-a058-524acb68ef43\",\"readOnly\":true,\"resources\":[],\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"sharedEventID\":\"ea804e47-883c-4328-b0b8-851394ab40ef\",\"eventCategory\":\"Management\"}"
+        },
+        {
+            "EventId": "e915d881-0723-4a71-864a-a6626613fc34",
+            "EventName": "AssumeRole",
+            "ReadOnly": "true",
+            "EventTime": "2026-12-17T05:11:04+00:00",
+            "EventSource": "sts.amazonaws.com",
+            "Username": "",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"AWSService\",\"invokedBy\":\"trustedadvisor.amazonaws.com\"},\"eventTime\":\"2026-12-17T05:11:04Z\",\"eventSource\":\"sts.amazonaws.com\",\"eventName\":\"AssumeRole\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"trustedadvisor.amazonaws.com\",\"userAgent\":\"trustedadvisor.amazonaws.com\",\"requestParameters\":{\"roleArn\":\"arn:aws:iam::111122223333:role/aws-service-role/trustedadvisor.amazonaws.com/AWSServiceRoleForTrustedAdvisor\",\"roleSessionName\":\"TrustedAdvisor_111122223333\"},\"responseElements\":{\"credentials\":{\"accessKeyId\":\"ASIAEXAMPLETRUSTEDAD\",\"sessionToken\":\"<redactado>\",\"expiration\":\"1h\"}},\"requestID\":\"4c2a7e3b-c83e-437f-8a7f-9552ad10a2ce\",\"eventID\":\"e915d881-0723-4a71-864a-a6626613fc34\",\"readOnly\":true,\"resources\":[],\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"sharedEventID\":\"0a2d2a1f-64ef-4073-8f32-2d96f94df4f7\",\"eventCategory\":\"Management\"}"
+        },
+        {
+            "EventId": "ceb19930-89c9-41d3-ac92-bcbdcb64e5e3",
+            "EventName": "GetCallerIdentity",
+            "ReadOnly": "true",
+            "AccessKeyId": "ASIAEXAMPLESESION001",
+            "EventTime": "2026-12-17T04:11:05+00:00",
+            "EventSource": "sts.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"ASIAEXAMPLESESION001\",\"userName\":\"deploy-web\",\"sessionContext\":{\"attributes\":{\"creationDate\":\"2026-12-17T03:04:12Z\",\"mfaAuthenticated\":\"false\"}}},\"eventTime\":\"2026-12-17T04:11:05Z\",\"eventSource\":\"sts.amazonaws.com\",\"eventName\":\"GetCallerIdentity\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/sts.get-caller-identity\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"a3ff48a2-3e60-4ef4-9880-88fdc8a1a8d8\",\"eventID\":\"ceb19930-89c9-41d3-ac92-bcbdcb64e5e3\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"sts.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "fec4e5ca-1be2-4a6a-a8c6-aeda1cd2321d",
+            "EventName": "RunInstances",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:54:05+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [
+                {
+                    "ResourceType": "AWS::EC2::Instance",
+                    "ResourceName": "i-0a1b2c3d4e5f60001"
+                },
+                {
+                    "ResourceType": "AWS::EC2::Instance",
+                    "ResourceName": "i-0a1b2c3d4e5f60002"
+                }
+            ],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:54:05Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"RunInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.run-instances\",\"requestParameters\":{\"instancesSet\":{\"items\":[{\"imageId\":\"ami-0abcdef1234567890\",\"minCount\":2,\"maxCount\":2,\"keyName\":\"srv-mantenimiento\"}]},\"instanceType\":\"c5.4xlarge\",\"userData\":\"<sensitiveDataRemoved>\",\"groupSet\":{\"items\":[{\"groupId\":\"sg-0aexample00000001\"}]}},\"responseElements\":{\"reservationId\":\"r-0example000000001\",\"ownerId\":\"111122223333\",\"instancesSet\":{\"items\":[{\"instanceId\":\"i-0a1b2c3d4e5f60001\",\"imageId\":\"ami-0abcdef1234567890\",\"instanceType\":\"c5.4xlarge\",\"keyName\":\"srv-mantenimiento\",\"instanceState\":{\"code\":0,\"name\":\"pending\"}},{\"instanceId\":\"i-0a1b2c3d4e5f60002\",\"imageId\":\"ami-0abcdef1234567890\",\"instanceType\":\"c5.4xlarge\",\"keyName\":\"srv-mantenimiento\",\"instanceState\":{\"code\":0,\"name\":\"pending\"}}]}},\"requestID\":\"d3cde6b5-d3b3-456d-99d3-e97a2067fb4a\",\"eventID\":\"fec4e5ca-1be2-4a6a-a8c6-aeda1cd2321d\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "24365cc8-573d-4d59-86c0-78522f360448",
+            "EventName": "RunInstances",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:53:20+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:53:20Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"RunInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.run-instances\",\"errorCode\":\"Client.VcpuLimitExceeded\",\"errorMessage\":\"You have requested more vCPU capacity than your current vCPU limit of 32 allows for the instance bucket that the specified instance type belongs to. Please visit http://aws.amazon.com/contact-us/ec2-request to request an adjustment to this limit.\",\"requestParameters\":{\"instancesSet\":{\"items\":[{\"imageId\":\"ami-0abcdef1234567890\",\"minCount\":8,\"maxCount\":8,\"keyName\":\"srv-mantenimiento\"}]},\"instanceType\":\"c5.4xlarge\",\"userData\":\"<sensitiveDataRemoved>\",\"groupSet\":{\"items\":[{\"groupId\":\"sg-0aexample00000001\"}]}},\"responseElements\":null,\"requestID\":\"9e845bd4-dd0a-444d-95b4-4d934d63e834\",\"eventID\":\"24365cc8-573d-4d59-86c0-78522f360448\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "30f693b3-0600-46a3-9841-4e0ffd34a63f",
+            "EventName": "AuthorizeSecurityGroupIngress",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:52:58+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:52:58Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"AuthorizeSecurityGroupIngress\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.authorize-security-group-ingress\",\"requestParameters\":{\"groupId\":\"sg-0aexample00000001\",\"ipPermissions\":{\"items\":[{\"ipProtocol\":\"tcp\",\"fromPort\":22,\"toPort\":22,\"ipRanges\":{\"items\":[{\"cidrIp\":\"0.0.0.0/0\"}]}}]}},\"responseElements\":{\"_return\":true},\"requestID\":\"1593e1ca-1cc2-4c9b-bc02-8ba51a95506c\",\"eventID\":\"30f693b3-0600-46a3-9841-4e0ffd34a63f\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "d9c57594-8b98-4ee1-b4fb-b339be58cc15",
+            "EventName": "CreateSecurityGroup",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:52:40+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:52:40Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"CreateSecurityGroup\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.create-security-group\",\"requestParameters\":{\"groupName\":\"default-ssh\",\"groupDescription\":\"default ssh\",\"vpcId\":\"vpc-0e1example0000001\"},\"responseElements\":{\"_return\":true,\"groupId\":\"sg-0aexample00000001\"},\"requestID\":\"6cf99eca-594e-4135-b3e7-abc36b7184cf\",\"eventID\":\"d9c57594-8b98-4ee1-b4fb-b339be58cc15\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "6beb3814-3d6c-4467-a004-570e4d8faf04",
+            "EventName": "ImportKeyPair",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:52:10+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:52:10Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"ImportKeyPair\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.import-key-pair\",\"requestParameters\":{\"keyName\":\"srv-mantenimiento\",\"publicKeyMaterial\":\"<sensitiveDataRemoved>\"},\"responseElements\":{\"keyName\":\"srv-mantenimiento\",\"keyFingerprint\":\"SHA256:EXAMPLEfingerprintEXAMPLEfingerprint00000\",\"keyPairId\":\"key-0123456789abcdef0\",\"keyType\":\"ed25519\"},\"requestID\":\"6d360dc8-1f73-4d9d-b90e-5c452ea4c811\",\"eventID\":\"6beb3814-3d6c-4467-a004-570e4d8faf04\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "7ffb0053-70db-47c0-a893-e6676a6a5df7",
+            "EventName": "ListBuckets",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:43:30+00:00",
+            "EventSource": "s3.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:43:30Z\",\"eventSource\":\"s3.amazonaws.com\",\"eventName\":\"ListBuckets\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/s3.ls\",\"requestParameters\":{\"Host\":\"s3.amazonaws.com\"},\"responseElements\":null,\"requestID\":\"1d4e1ba5-e2fe-4d11-8435-fbc8938d059c\",\"eventID\":\"7ffb0053-70db-47c0-a893-e6676a6a5df7\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"s3.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "5cd8b2e7-85c1-454b-bbc3-bd91ebcca2f9",
+            "EventName": "GetCallerIdentity",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+            "EventTime": "2026-12-17T03:39:47+00:00",
+            "EventSource": "sts.amazonaws.com",
+            "Username": "soporte-aws",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"userName\":\"soporte-aws\"},\"eventTime\":\"2026-12-17T03:39:47Z\",\"eventSource\":\"sts.amazonaws.com\",\"eventName\":\"GetCallerIdentity\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.80\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/sts.get-caller-identity\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"0c548d89-1129-4e6d-ac0b-ab4681411183\",\"eventID\":\"5cd8b2e7-85c1-454b-bbc3-bd91ebcca2f9\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"sts.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "6032192f-0dc0-4e31-8a89-83063d56c314",
+            "EventName": "CreateAccessKey",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:08:02+00:00",
+            "EventSource": "iam.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [
+                {
+                    "ResourceType": "AWS::IAM::User",
+                    "ResourceName": "deploy-web"
+                }
+            ],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:08:02Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateAccessKey\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/iam.create-access-key\",\"requestParameters\":{\"userName\":\"deploy-web\"},\"responseElements\":{\"accessKey\":{\"userName\":\"deploy-web\",\"accessKeyId\":\"AKIAEXAMPLE2DEPLOYWB\",\"status\":\"Active\",\"createDate\":\"Dec 17, 2026, 3:08:02 AM\"}},\"requestID\":\"b1d20cf7-d481-465b-b1ea-045ffddc976f\",\"eventID\":\"6032192f-0dc0-4e31-8a89-83063d56c314\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "994ef32e-933c-43e3-ae72-5a28d00b30cd",
+            "EventName": "CreateAccessKey",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:07:20+00:00",
+            "EventSource": "iam.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [
+                {
+                    "ResourceType": "AWS::IAM::User",
+                    "ResourceName": "soporte-aws"
+                }
+            ],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:07:20Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateAccessKey\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/iam.create-access-key\",\"requestParameters\":{\"userName\":\"soporte-aws\"},\"responseElements\":{\"accessKey\":{\"userName\":\"soporte-aws\",\"accessKeyId\":\"AKIAI44QH8DHBEXAMPLE\",\"status\":\"Active\",\"createDate\":\"Dec 17, 2026, 3:07:20 AM\"}},\"requestID\":\"4eb0f5b7-6d76-4d53-be3b-ddfe72cab5cc\",\"eventID\":\"994ef32e-933c-43e3-ae72-5a28d00b30cd\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "a773464a-d7e3-41be-9671-4369a7ebbf3a",
+            "EventName": "CreateLoginProfile",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:07:05+00:00",
+            "EventSource": "iam.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:07:05Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateLoginProfile\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/iam.create-login-profile\",\"errorCode\":\"AccessDenied\",\"errorMessage\":\"User: arn:aws:iam::111122223333:user/deploy-web is not authorized to perform: iam:CreateLoginProfile on resource: user soporte-aws because no identity-based policy allows the iam:CreateLoginProfile action\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"c0959b67-46fe-45fe-98c8-18e5641adac1\",\"eventID\":\"a773464a-d7e3-41be-9671-4369a7ebbf3a\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "710477fe-1e3b-44b6-afe7-a13f32e92764",
+            "EventName": "AttachUserPolicy",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:06:51+00:00",
+            "EventSource": "iam.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [
+                {
+                    "ResourceType": "AWS::IAM::User",
+                    "ResourceName": "soporte-aws"
+                }
+            ],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:06:51Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"AttachUserPolicy\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/iam.attach-user-policy\",\"requestParameters\":{\"userName\":\"soporte-aws\",\"policyArn\":\"arn:aws:iam::aws:policy/AdministratorAccess\"},\"responseElements\":null,\"requestID\":\"6327dfc6-6a60-4e8c-b55d-10c600aa66cd\",\"eventID\":\"710477fe-1e3b-44b6-afe7-a13f32e92764\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "9435b324-0004-4137-9865-02ce8c457130",
+            "EventName": "CreateUser",
+            "ReadOnly": "false",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:06:30+00:00",
+            "EventSource": "iam.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [
+                {
+                    "ResourceType": "AWS::IAM::User",
+                    "ResourceName": "soporte-aws"
+                }
+            ],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:06:30Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"CreateUser\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/iam.create-user\",\"requestParameters\":{\"userName\":\"soporte-aws\"},\"responseElements\":{\"user\":{\"path\":\"/\",\"userName\":\"soporte-aws\",\"userId\":\"AIDAEXAMPLESOPORTEAWS\",\"arn\":\"arn:aws:iam::111122223333:user/soporte-aws\",\"createDate\":\"Dec 17, 2026, 3:06:30 AM\"}},\"requestID\":\"15762fe2-8589-4f3c-aa52-b92ca127c225\",\"eventID\":\"9435b324-0004-4137-9865-02ce8c457130\",\"readOnly\":false,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "68fd64c0-dc52-40b6-b91c-b72e3a400fa3",
+            "EventName": "GetSessionToken",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:04:12+00:00",
+            "EventSource": "sts.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:04:12Z\",\"eventSource\":\"sts.amazonaws.com\",\"eventName\":\"GetSessionToken\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/sts.get-session-token\",\"requestParameters\":{\"durationSeconds\":129600},\"responseElements\":{\"credentials\":{\"accessKeyId\":\"ASIAEXAMPLESESION001\",\"sessionToken\":\"<redactado>\",\"expiration\":\"Dec 18, 2026, 3:04:12 PM\"}},\"requestID\":\"aaf40324-12f4-467b-893d-5664783a369c\",\"eventID\":\"68fd64c0-dc52-40b6-b91c-b72e3a400fa3\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"sts.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "d881f0f1-3d48-480f-966a-0cfe95205879",
+            "EventName": "DescribeInstances",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:01:52+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:01:52Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"DescribeInstances\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.describe-instances\",\"requestParameters\":{\"instancesSet\":{},\"filterSet\":{}},\"responseElements\":null,\"requestID\":\"01cac13f-3ad6-4513-a57c-cf433178eec6\",\"eventID\":\"d881f0f1-3d48-480f-966a-0cfe95205879\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "6ec883a8-29ba-4a26-b21f-f8f969a2463d",
+            "EventName": "DescribeRegions",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:01:40+00:00",
+            "EventSource": "ec2.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:01:40Z\",\"eventSource\":\"ec2.amazonaws.com\",\"eventName\":\"DescribeRegions\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/ec2.describe-regions\",\"requestParameters\":{\"regionSet\":{},\"allRegions\":false},\"responseElements\":null,\"requestID\":\"b54080f9-63ab-4ef7-a2c1-0a83da6289eb\",\"eventID\":\"6ec883a8-29ba-4a26-b21f-f8f969a2463d\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "67c1a8ae-5468-436b-9d12-aa06e25627f5",
+            "EventName": "ListBuckets",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:00:31+00:00",
+            "EventSource": "s3.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:00:31Z\",\"eventSource\":\"s3.amazonaws.com\",\"eventName\":\"ListBuckets\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/s3.ls\",\"requestParameters\":{\"Host\":\"s3.amazonaws.com\"},\"responseElements\":null,\"requestID\":\"b5b722e3-2b85-4238-b7e5-cb5989673f95\",\"eventID\":\"67c1a8ae-5468-436b-9d12-aa06e25627f5\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"s3.us-east-1.amazonaws.com\"}}"
+        },
+        {
+            "EventId": "71541e20-cdcd-4c0d-a2a5-2f729f231045",
+            "EventName": "ListRoles",
+            "ReadOnly": "true",
+            "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+            "EventTime": "2026-12-17T03:00:10+00:00",
+            "EventSource": "iam.amazonaws.com",
+            "Username": "deploy-web",
+            "Resources": [],
+            "CloudTrailEvent": "{\"eventVersion\":\"1.09\",\"userIdentity\":{\"type\":\"IAMUser\",\"principalId\":\"AIDAEXAMPLEDEPLOYWEB1\",\"arn\":\"arn:aws:iam::111122223333:user/deploy-web\",\"accountId\":\"111122223333\",\"accessKeyId\":\"AKIAIOSFODNN7EXAMPLE\",\"userName\":\"deploy-web\"},\"eventTime\":\"2026-12-17T03:00:10Z\",\"eventSource\":\"iam.amazonaws.com\",\"eventName\":\"ListRoles\",\"awsRegion\":\"us-east-1\",\"sourceIPAddress\":\"198.51.100.77\",\"userAgent\":\"aws-cli/2.13.25 Python/3.11.5 Linux/6.5.0-kali3-amd64 exe/x86_64.kali.2023 prompt/off command/iam.list-roles\",\"errorCode\":\"AccessDenied\",\"errorMessage\":\"User: arn:aws:iam::111122223333:user/deploy-web is not authorized to perform: iam:ListRoles on resource: arn:aws:iam::111122223333:role/ because no identity-based policy allows the iam:ListRoles action\",\"requestParameters\":null,\"responseElements\":null,\"requestID\":\"9beeed0a-30de-4fa6-8df2-bb1724ccc32b\",\"eventID\":\"71541e20-cdcd-4c0d-a2a5-2f729f231045\",\"readOnly\":true,\"eventType\":\"AwsApiCall\",\"managementEvent\":true,\"recipientAccountId\":\"111122223333\",\"eventCategory\":\"Management\",\"tlsDetails\":{\"tlsVersion\":\"TLSv1.3\",\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\"}}"
+        }
+    ]
+}
