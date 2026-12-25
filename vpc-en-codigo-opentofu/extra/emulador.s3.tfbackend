@@ -1,0 +1,12 @@
+# Configuracion parcial del backend, solo para el emulador. Se pasa en el init:
+#
+#   tofu init -migrate-state -backend-config=../extra/emulador.s3.tfbackend
+#
+# Con una cuenta real no se usa. Asi backend.tf es el mismo en los dos casos.
+
+endpoints = {
+  s3 = "http://localhost:5003"
+}
+use_path_style              = true
+skip_credentials_validation = true
+skip_requesting_account_id  = true

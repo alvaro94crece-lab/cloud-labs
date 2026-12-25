@@ -1,0 +1,9 @@
+# Nada de lo que genera OpenTofu al trabajar se sube al repositorio.
+# El estado puede contener datos sensibles y se guarda en S3 (paso 9).
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+# Solo la copia del override que se hace en el paso 1; la de extra/ hay que subirla
+infra/*_override.tf
